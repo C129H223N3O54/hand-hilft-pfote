@@ -247,8 +247,9 @@ def galerie_eintragen(tiere):
         wort = "Wunsch" if gesamt == 1 else "Wünschen"
         neu = zwischen_markierungen(neu, "<!-- WUNSCHSTAND-START", "<!-- WUNSCHSTAND-ENDE -->", [
             '        <div class="wunschstand">',
-            f'          <p><strong>{erfuellt} von {gesamt} {wort} erfüllt</strong> – danke an alle, die mitmachen!</p>'
-            if erfuellt else f'          <p><strong>0 von {gesamt} {wort} erfüllt</strong> – mach den Anfang!</p>',
+            f'          <p><strong>{erfuellt} von {gesamt} {wort} erfüllt</strong> '
+            + ('<span class="dank"><span class="strich">– </span>danke an alle, die mitmachen!</span></p>' if erfuellt
+               else '<span class="dank"><span class="strich">– </span>mach den Anfang!</span></p>'),
             f'          <progress value="{erfuellt}" max="{gesamt}" aria-hidden="true"></progress>',
             '          <div class="wunschfilter" role="group" aria-label="Wunschzettel filtern" hidden>',
             f'            <button type="button" data-filter="alle" aria-pressed="true">Alle ({gesamt})</button>',

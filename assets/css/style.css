@@ -238,6 +238,13 @@ p { margin: 0 0 1em; }
 .wunschfilter button[aria-pressed="true"] { background: var(--rot); color: #ffffff; }
 .wunschfilter button:focus-visible { outline: 3px solid var(--rot-dunkel); outline-offset: 2px; }
 .wunschfilter-leer { margin-top: 1rem; color: var(--text-hell); }
+@media (max-width: 640px) {
+  .wunschstand p strong { display: block; font-size: 1.2rem; }
+  .wunschstand .dank { display: block; font-size: .95rem; color: var(--text-hell); }
+  .wunschstand .strich { display: none; }   /* Gedankenstrich nur, wenn alles in einer Zeile steht */
+  .wunschfilter { flex-wrap: nowrap; gap: .375rem; }
+  .wunschfilter button { flex: 1 1 auto; font-size: .9rem; padding: .45rem .5rem; white-space: nowrap; }
+}
 
 /* Großansicht (nur mit JavaScript; ohne JS öffnet der Link das Bild direkt) */
 .lightbox {
