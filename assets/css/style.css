@@ -218,7 +218,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 640px) { .galerie { grid-template-columns: 1fr; gap: 1rem; } }
 
 /* Wunschstand über der Galerie: „x von y Wünschen erfüllt“ */
-.wunschstand { margin: 0 0 1.75rem; max-width: 34rem; }
+.wunschstand { margin: 0 auto 1.75rem; max-width: 34rem; text-align: center; }
 .wunschstand p { margin: 0 0 .5rem; font-size: 1.15rem; }
 .wunschstand strong { color: var(--rot); }
 .wunschstand progress {
@@ -228,6 +228,16 @@ p { margin: 0 0 1em; }
 .wunschstand progress::-webkit-progress-bar { background: #ffffff; border-radius: 7px; }
 .wunschstand progress::-webkit-progress-value { background: var(--rot); border-radius: 7px; }
 .wunschstand progress::-moz-progress-bar { background: var(--rot); border-radius: 7px; }
+.wunschfilter { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.25rem; }
+.wunschfilter[hidden], .wunschfilter-leer[hidden], .galerie li[hidden] { display: none; }
+.wunschfilter button {
+  font: inherit; font-size: 1rem; cursor: pointer; min-height: 44px; padding: .5rem 1.1rem;
+  border: 2px solid var(--rot); border-radius: 999px; background: #ffffff; color: var(--rot);
+}
+.wunschfilter button:hover { background: #fbeaea; }
+.wunschfilter button[aria-pressed="true"] { background: var(--rot); color: #ffffff; }
+.wunschfilter button:focus-visible { outline: 3px solid var(--rot-dunkel); outline-offset: 2px; }
+.wunschfilter-leer { margin-top: 1rem; color: var(--text-hell); }
 
 /* Großansicht (nur mit JavaScript; ohne JS öffnet der Link das Bild direkt) */
 .lightbox {

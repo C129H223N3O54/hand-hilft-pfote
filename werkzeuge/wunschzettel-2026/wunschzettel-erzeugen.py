@@ -237,7 +237,7 @@ def galerie_eintragen(tiere):
     for t in tiere:
         alt = f"{t['text']} ({t['preis']})" + (" – Wunsch erfüllt" if t["erfuellt"] else "")
         url = BILD_URL + t["datei"] + ".webp"
-        zeilen.append(f'          <li><a href="{url}"><img src="{url}" width="600" height="338" '
+        zeilen.append(f'          <li data-erfuellt="{"ja" if t["erfuellt"] else "nein"}"><a href="{url}"><img src="{url}" width="600" height="338" '
                       f'alt="{html.escape(alt)}" loading="lazy" decoding="async"></a></li>')
     neu = zwischen_markierungen(s, start, ende, zeilen)
 
@@ -250,6 +250,12 @@ def galerie_eintragen(tiere):
             f'          <p><strong>{erfuellt} von {gesamt} {wort} erfüllt</strong> – danke an alle, die mitmachen!</p>'
             if erfuellt else f'          <p><strong>0 von {gesamt} {wort} erfüllt</strong> – mach den Anfang!</p>',
             f'          <progress value="{erfuellt}" max="{gesamt}" aria-hidden="true"></progress>',
+            '          <div class="wunschfilter" role="group" aria-label="Wunschzettel filtern" hidden>',
+            f'            <button type="button" data-filter="alle" aria-pressed="true">Alle ({gesamt})</button>',
+            f'            <button type="button" data-filter="nein" aria-pressed="false">Noch offen ({gesamt - erfuellt})</button>',
+            f'            <button type="button" data-filter="ja" aria-pressed="false">Erfüllt ({erfuellt})</button>',
+            '          </div>',
+            '          <p class="wunschfilter-leer" hidden>Hier gibt es gerade keine Wunschzettel.</p>',
             '        </div>'])
     if neu != s:
         open(SEITE, "w", encoding="utf-8", newline="\n").write(neu)
