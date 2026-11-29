@@ -217,6 +217,18 @@ p { margin: 0 0 1em; }
 .galerie img { width: 100%; aspect-ratio: 600 / 340; object-fit: cover; }
 @media (max-width: 640px) { .galerie { grid-template-columns: 1fr; gap: 1rem; } }
 
+/* Wunschstand über der Galerie: „x von y Wünschen erfüllt“ */
+.wunschstand { margin: 0 0 1.75rem; max-width: 34rem; }
+.wunschstand p { margin: 0 0 .5rem; font-size: 1.15rem; }
+.wunschstand strong { color: var(--rot); }
+.wunschstand progress {
+  display: block; width: 100%; height: 14px; border: 0; border-radius: 7px; overflow: hidden;
+  background: #ffffff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); appearance: none; -webkit-appearance: none;
+}
+.wunschstand progress::-webkit-progress-bar { background: #ffffff; border-radius: 7px; }
+.wunschstand progress::-webkit-progress-value { background: var(--rot); border-radius: 7px; }
+.wunschstand progress::-moz-progress-bar { background: var(--rot); border-radius: 7px; }
+
 /* Großansicht (nur mit JavaScript; ohne JS öffnet der Link das Bild direkt) */
 .lightbox {
   border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh;

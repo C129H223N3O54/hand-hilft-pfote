@@ -217,6 +217,13 @@ def wunschzettel(hintergrund, foto_pfad, tier, stempel=None):
 
 
 # ---------------------------------------------------------------- Galerie auf der Seite
+def zwischen_markierungen(s, start, ende, zeilen):
+    """Ersetzt die Zeilen zwischen der Start- und der Ende-Markierung (beide bleiben stehen)."""
+    a = s.index("\n", s.index(start)) + 1
+    b = s.rindex("\n", 0, s.index(ende)) + 1
+    return s[:a] + "\n".join(zeilen) + "\n" + s[b:]
+
+
 def galerie_eintragen(tiere):
     if not os.path.exists(SEITE):
         print("Seite nicht gefunden, Galerie nicht eingetragen:", SEITE)
@@ -232,13 +239,22 @@ def galerie_eintragen(tiere):
         url = BILD_URL + t["datei"] + ".webp"
         zeilen.append(f'          <li><a href="{url}"><img src="{url}" width="600" height="338" '
                       f'alt="{html.escape(alt)}" loading="lazy" decoding="async"></a></li>')
-    a = s.index(start)
-    a = s.index("\n", a) + 1                  # Zeile mit der Start-Markierung bleibt stehen
-    b = s.rindex("\n", 0, s.index(ende)) + 1  # Zeile mit der Ende-Markierung bleibt stehen
-    neu = s[:a] + "\n".join(zeilen) + "\n" + s[b:]
+    neu = zwischen_markierungen(s, start, ende, zeilen)
+
+    # Wunschstand über der Galerie: „x von y Wünschen erfüllt“ mit Balken
+    if "<!-- WUNSCHSTAND-START" in neu:
+        erfuellt, gesamt = sum(t["erfuellt"] for t in tiere), len(tiere)
+        wort = "Wunsch" if gesamt == 1 else "Wünschen"
+        neu = zwischen_markierungen(neu, "<!-- WUNSCHSTAND-START", "<!-- WUNSCHSTAND-ENDE -->", [
+            '        <div class="wunschstand">',
+            f'          <p><strong>{erfuellt} von {gesamt} {wort} erfüllt</strong> – danke an alle, die mitmachen!</p>'
+            if erfuellt else f'          <p><strong>0 von {gesamt} {wort} erfüllt</strong> – mach den Anfang!</p>',
+            f'          <progress value="{erfuellt}" max="{gesamt}" aria-hidden="true"></progress>',
+            '        </div>'])
     if neu != s:
         open(SEITE, "w", encoding="utf-8", newline="\n").write(neu)
-        print(f"Galerie in aktuelle-aktion/index.html aktualisiert ({len(tiere)} Wunschzettel).")
+        print(f"Galerie und Wunschstand in aktuelle-aktion/index.html aktualisiert ({len(tiere)} Wunschzettel, "
+              f"{sum(t['erfuellt'] for t in tiere)} erfüllt).")
 
 
 # ---------------------------------------------------------------- Ablauf

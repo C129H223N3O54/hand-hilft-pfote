@@ -32,6 +32,7 @@ Das Skript
 1. liest `wunschliste-2026.xlsx`,
 2. schreibt pro Tier ein Bild nach `bilder/aktionen/2026/` (z. B. `wunschzettel-06-rocky.webp`, 1200 × 675 px),
 3. trägt alle Bilder mit Alt-Text in die Galerie von `aktuelle-aktion/index.html` ein (zwischen `WUNSCHZETTEL-START` und `WUNSCHZETTEL-ENDE`).
+4. schreibt darüber den Stand „x von y Wünschen erfüllt“ mit Balken (zwischen `WUNSCHSTAND-START` und `WUNSCHSTAND-ENDE`).
 
 Danach in GitHub Desktop committen und pushen.
 
