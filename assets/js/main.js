@@ -1,6 +1,7 @@
 /*
   Hand hilft Pfote – kleines Skript ohne externe Abhängigkeiten.
   - Mobiles Menü auf- und zuklappen
+  - Filter für die Wunschzettel (alle / noch offen / erfüllt)
   - Großansicht für Galeriebilder
   Es werden keine Cookies, kein Browser-Speicher und keine Netzwerkanfragen an Dritte verwendet.
   Ohne JavaScript funktioniert die Seite weiterhin: Das Menü ist dann immer sichtbar,
@@ -17,6 +18,27 @@
     toggle.addEventListener("click", function () {
       var offen = nav.classList.toggle("offen");
       toggle.setAttribute("aria-expanded", offen ? "true" : "false");
+    });
+  }
+
+  /* ---------- Wunschzettel-Filter ---------- */
+  var filter = document.querySelector(".wunschfilter");
+  if (filter) {
+    var knoepfe = Array.prototype.slice.call(filter.querySelectorAll("button"));
+    var eintraege = Array.prototype.slice.call(document.querySelectorAll(".galerie li[data-erfuellt]"));
+    var leer = document.querySelector(".wunschfilter-leer");
+    filter.hidden = false;
+    filter.addEventListener("click", function (e) {
+      var knopf = e.target.closest ? e.target.closest("button[data-filter]") : null;
+      if (!knopf) return;
+      var wahl = knopf.getAttribute("data-filter");
+      var treffer = 0;
+      knoepfe.forEach(function (k) { k.setAttribute("aria-pressed", k === knopf ? "true" : "false"); });
+      eintraege.forEach(function (li) {
+        li.hidden = wahl !== "alle" && li.getAttribute("data-erfuellt") !== wahl;
+        if (!li.hidden) treffer++;
+      });
+      if (leer) leer.hidden = treffer > 0;
     });
   }
 
@@ -38,18 +60,25 @@
   var bild = dialog.querySelector("img");
   var aktuell = 0;
 
+  // Blättern nur durch die Bilder, die der Filter gerade zeigt
+  function sichtbar() {
+    return links.filter(function (a) { return !(a.parentNode && a.parentNode.hidden); });
+  }
+
   function zeige(i) {
-    aktuell = (i + links.length) % links.length;
-    var a = links[aktuell];
+    var liste = sichtbar();
+    if (!liste.length) return;
+    aktuell = (i + liste.length) % liste.length;
+    var a = liste[aktuell];
     var vorschau = a.querySelector("img");
     bild.src = a.getAttribute("href");
     bild.alt = vorschau ? vorschau.alt : "";
   }
 
-  links.forEach(function (a, i) {
+  links.forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
-      zeige(i);
+      zeige(sichtbar().indexOf(a));
       dialog.showModal();
     });
   });
@@ -67,6 +96,7 @@
   });
 
   dialog.addEventListener("close", function () {
-    if (links[aktuell]) links[aktuell].focus();
+    var liste = sichtbar();
+    if (liste[aktuell]) liste[aktuell].focus();
   });
 })();
