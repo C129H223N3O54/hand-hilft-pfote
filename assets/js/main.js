@@ -50,6 +50,7 @@
   dialog.className = "lightbox";
   dialog.setAttribute("aria-label", "Bild in Großansicht");
   dialog.innerHTML =
+    '<button type="button" class="lightbox-x" data-aktion="schliessen" aria-label="Schließen">&#215;</button>' +
     '<img alt="">' +
     '<div class="lightbox-leiste">' +
     '<button type="button" data-aktion="zurueck">&#8592; Zurück</button>' +
