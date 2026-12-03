@@ -43,7 +43,7 @@
   }
 
   /* ---------- Galerie-Großansicht ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll(".galerie a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".galerie a, .chronik a.grossbild"));
   if (!links.length || typeof HTMLDialogElement === "undefined") return;
 
   var dialog = document.createElement("dialog");

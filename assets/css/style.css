@@ -204,6 +204,8 @@ p { margin: 0 0 1em; }
 .chronik p { font-size: .95rem; max-width: 28rem; margin-inline: auto; }
 .chronik .ohne-bild { aspect-ratio: 3 / 2; border-radius: 50% / 34%; background: var(--grau-bg); display: grid; place-items: center; }
 .chronik .ohne-bild img { width: 45%; aspect-ratio: auto; border-radius: 0; opacity: .6; }
+.chronik a.grossbild { display: block; border-radius: 50% / 34%; cursor: zoom-in; }
+.chronik a.grossbild:focus-visible { outline: 3px solid var(--rot); outline-offset: 4px; }
 @media (max-width: 640px) { .chronik { grid-template-columns: 1fr; } }
 
 /* ---------- Galerie ---------- */
